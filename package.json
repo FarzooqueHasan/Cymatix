@@ -1,0 +1,62 @@
+{
+  "name": "cymatix",
+  "version": "1.5.0",
+  "description": "Cymatix \u2014 Live Windows Desktop Sound Visualizer Widget with All-Audio Loopback & Spotify Synced Lyrics",
+  "main": "main.js",
+  "author": "FHasan (TWIN)",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.fhasan.cymatix",
+    "productName": "Cymatix",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "smtc_bridge.ps1",
+      "assets/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    },
+    "asarUnpack": [
+      "smtc_bridge.ps1",
+      "assets/**/*"
+    ]
+  }
+}
