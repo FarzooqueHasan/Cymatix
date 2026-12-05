@@ -1,76 +1,119 @@
-# Cymatix v1.5 — Live Windows Sound Visualizer Widget + Spotify Login
+# Cymatix
 
-A live, transparent Windows 10/11 desktop widget that visualizes **all live Windows system audio** (Spotify, Chrome/YouTube, VLC, games, Discord) and connects directly to **Spotify** via Chrome OAuth login OR automatic Windows Media Sync (SMTC) to display live cover art and millisecond-synced lyrics.
+[Release](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FFarzooqueHasan%2FCymatix%2Freleases%2Flatest)
+[Platform](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FFarzooqueHasan%2FCymatix%2Freleases%2Flatest)
+[License: MIT](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FFarzooqueHasan%2FCymatix%2Fblob%2Fmain%2FLICENSE)
 
-## Quick Start (Windows 10 & 11)
+**Cymatix** is an open-source, lightweight Windows 10/11 desktop sound visualizer widget built with Electron. It captures **all live Windows system audio** (Spotify, Chrome/YouTube, VLC, games, Discord) with zero echo and pairs real-time visualizers with reactive music objects, album-aura backdrops, and millisecond-synced lyrics.
 
-1. Unzip `Weyv-Studio-Windows-Widget.zip` to a fresh folder.
-2. Double-click **`RUN_WIDGET.bat`** (requires [Node.js LTS](https://nodejs.org/)).
-3. Play any music on Windows (Spotify, YouTube, etc.) — the widget automatically connects to **Live Windows System Audio**!
+---
 
-## Launch like a normal app (desktop icon)
+## Features
 
-1. Put this folder somewhere permanent (for example `C:\Weyv`).
-2. Double-click **`CREATE_DESKTOP_SHORTCUT.bat`** once. It installs the runtime if needed and creates a **Weyv Studio** icon on your Desktop and in the Start menu.
-3. From now on just double-click the icon. No folder, no `.bat`, no console window. Start it with Windows from the tray menu if you want.
+- **All-Audio Windows Loopback (WASAPI):** Real-time FFT visualization for any audio playing through your default output device—no virtual audio cables and zero echo.
+- **6 Live Visualizers:** Solar Ring, Spectrum Bars, Harmonic Orb, Fluid, Waterfall, and Scope with customizable color palettes.
+- **Reactive Music Objects:** Spinning Vinyl, CD Player, **Cymatix C-60** Cassette, and Neon Sign synced automatically to live album cover art and track metadata.
+- **Living Backdrops & Album Aura:** Dynamic blurred album-art aura that adapts on every track change, plus transparent desktop overlay mode.
+- **Automatic Windows Media Sync (SMTC) + Optional Spotify Login:** Detects active media from Spotify, Chrome, Edge, and VLC out of the box and fetches time-synced lyrics from [LRCLIB](https://www.google.com/search?q=https%3A%2F%2Flrclib.net%2F). Optional Chrome OAuth PKCE login unlocks your Spotify playlists, recently played tracks, and remote playback controls.
+- **One-Key Clean Mode:** Press `H` anytime to hide all controls, docks, and the bottom-right signature for a pure distraction-free visualizer.
 
-If you move the folder, run `CREATE_DESKTOP_SHORTCUT.bat` again. `UNINSTALL_CLEANUP.bat` removes the shortcuts.
+---
 
-## Easiest path: no Spotify login needed
+## Download & Install (Recommended)
 
-If the **Spotify desktop app** (or Spotify in Chrome/Edge) is playing, Windows already tells the widget the track, artist, cover art and playback position (via SMTC). The widget then fetches time-synced lyrics from LRCLIB automatically. You only need the login below for playlists / recently played / remote play-pause.
+1. Download the latest **`Cymatix-Setup-1.5.0.exe`** from [GitHub Releases](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FFarzooqueHasan%2FCymatix%2Freleases%2Flatest).
+2. Run the installer and confirm the trust prompt for **FHasan (TWIN)**.
+3. Launch **Cymatix** from your Desktop or Start Menu—no administrator privileges required (installs per user under `%LOCALAPPDATA%\Programs\Cymatix` with a standard Windows uninstaller).
 
-> **Spotify rule change (2026):** a Spotify developer app now only works if the account that *created* it has an active **Premium** subscription, and each app is limited to 5 authorized users. If you don't have Premium, skip the login; the SMTC path above works on Free accounts too.
+---
 
-## Connect Spotify via Chrome (optional: API login)
+## Run or Build from Source
 
-Even without logging in, Windows SMTC automatically detects Spotify desktop, Chrome, and Edge. For direct Spotify API sync & playback control:
-1. Open **Weyv Studio → Spotify** tab (or click the green **Spotify** button in the dock).
-2. Click **Open Spotify Dashboard**, create a free app, and add this Redirect URI:
-   `http://127.0.0.1:43821/callback`
-3. Paste your **Client ID** into Weyv Studio and click **Login with Spotify (Chrome)**.
-4. Approve in Chrome — Weyv Studio immediately syncs your live Spotify track, high-res album art, playback controls, and real-time timestamped lyrics from LRCLIB.
+Requires [Node.js 18+ (LTS)](https://www.google.com/search?q=https%3A%2F%2Fnodejs.org%2F) on Windows 10/11.
 
-## Build a Standalone `.exe` Installer
-Double-click **`BUILD_WINDOWS_INSTALLER.bat`** to generate `Weyv Studio Widget Setup.exe` and a portable `.exe` in `dist/`.
+```powershell
+git clone https://github.com/FarzooqueHasan/Cymatix.git
+cd Cymatix
+npm install
+npm start
+```
 
-## Global Hotkeys
-- `Ctrl + Alt + ,` / `Ctrl + Alt + .` — Shift lyrics 0.5 s later / earlier (`Ctrl + Alt + /` resets). Handy for YouTube videos with an intro.
-- `Ctrl + Alt + M` — Show / Hide Widget
-- `Ctrl + Alt + F` — Toggle Full-Screen
-- `Ctrl + Alt + L` — Lock / Unlock Click-Through
+### Included Windows Helper Scripts
+- **`RUN_WIDGET.bat`** — Installs dependencies on first run and launches Cymatix cleanly without leaving a console window open.
+- **`CREATE_DESKTOP_SHORTCUT.bat`** — Creates Desktop and Start Menu shortcuts pointing directly to Cymatix with its custom icon.
+- **`BUILD_WINDOWS_INSTALLER.bat`** — Builds a standalone Windows NSIS installer and portable `.exe` into `dist/`.
+- **`TEST_MEDIA_BRIDGE.bat`** — Prints raw JSON output from the Windows SMTC media bridge for quick diagnostics.
+- **`UNINSTALL_CLEANUP.bat`** — Stops any running processes and cleans up shortcuts, startup entries, and local settings.
 
+---
+
+## Spotify & Synced Lyrics Setup
+
+### Zero-Login Mode (Works on Spotify Free & Premium)
+If the **Spotify desktop app** (or Spotify/YouTube in Chrome or Edge) is playing, Windows automatically sends the track title, artist, album art, and playback position to Cymatix via **SMTC**. Cymatix then fetches time-synced lyrics from LRCLIB automatically—no API key or login needed.
+
+> **Note on Spotify's 2026 developer policy:** A Spotify Developer App now requires the app creator's account to have an active **Spotify Premium** subscription and is limited to 5 authorized users. If you're on Spotify Free, skip API login—the automatic SMTC mode above works without restrictions.
+
+### Optional: Connect Spotify via Chrome (OAuth PKCE)
+To browse your Spotify playlists and recently played tracks directly inside the dock:
+1. Open **Cymatix → Spotify** tab (or click **Connect** in the bottom-left dock).
+2. Open the [Spotify Developer Dashboard](https://www.google.com/search?q=https%3A%2F%2Fdeveloper.spotify.com%2Fdashboard), create an app, and add this Redirect URI:
+   ```text
+   http://127.0.0.1:43821/callback
+   ```
+3. Paste your **Client ID** into Cymatix and click **Login with Spotify (Chrome)**.
+4. Approve access in Chrome to sync your playlists, recently played tracks, high-res cover art, and live lyrics.
+
+---
+
+## Keyboard Shortcuts & Global Hotkeys
+
+| Shortcut | Action |
+| :--- | :--- |
+| `H` | Toggle Clean Mode (hide/show controls, docks, and signature) |
+| `D` | Open / Close the Cymatix Studio drawer |
+| `Ctrl + Alt + M` | Global: Show / Hide Cymatix |
+| `Ctrl + Alt + F` | Global: Toggle Full-Screen |
+| `Ctrl + Alt + L` | Global: Lock / Unlock Click-Through |
+| `Ctrl + Alt + ,` / `.` | Global: Shift lyrics ±0.5 s (`Ctrl + Alt + /` resets) |
+
+---
 
 ## Troubleshooting
-- **Media bridge test:** double-click `TEST_MEDIA_BRIDGE.bat`, play a song, and you should see your track as JSON within a few seconds. If not, copy the window contents when asking for help.
-- **First thing to try:** open **Weyv Studio -> Spotify tab -> Diagnostics**. It shows whether the Windows media bridge is running, what media Windows reports, the exact Spotify API error, and whether system audio is being captured. **Copy report** puts it on the clipboard. A log is also written to `%APPDATA%\weyv-studio-widget\weyv.log`.
-- **No lyrics for a song:** the widget shows a blank lyric area rather than fake text. LRCLIB is community-run, so very new or niche tracks may be missing. Network errors are retried every 15 s.
-- **Lyrics a little early/late:** pause and resume once; this re-syncs the Windows playback position.
-- **Visualizer is flat:** click **System** in the dock; make sure something is actually playing through your default output device.
-- **UI looks unstyled:** the first launch needs internet (Tailwind + icons load from a CDN).
-- **Garbled non-English titles:** fixed in v1.1 (UTF-8 bridge); make sure you replaced `smtc_bridge.ps1` too.
 
-## Changelog v1.3
-- **Tray / app icon:** the old icon was an SVG, which Electron cannot draw (blank square). Real `.ico`/`.png` icons are now used for the tray, window, shortcut and installer.
-- **Desktop shortcut:** `CREATE_DESKTOP_SHORTCUT.bat` creates Desktop + Start-menu icons that launch the widget directly.
-- **Album covers:** the bridge reads Windows artwork more reliably and keeps trying for ~16 s. If Windows still provides none (common for YouTube), the cover is looked up on Deezer/iTunes (no key needed) and only used if the track name matches. A clean note-icon placeholder is shown meanwhile.
+- **Check Diagnostics first:** Open **Cymatix → Spotify → Diagnostics** to inspect the Windows media bridge, active SMTC session, Spotify API status, and system audio capture. Click **Copy report** when opening an issue. Runtime logs are saved to `%APPDATA%\cymatix\cymatix.log`.
+- **Test the media bridge directly:** Run `TEST_MEDIA_BRIDGE.bat` while playing a song; you should see track JSON within a few seconds.
+- **Visualizer is flat:** Click **System** in the bottom dock and verify audio is playing through your default Windows output device.
+- **Lyrics slightly early or late:** Use `Ctrl + Alt + ,` / `Ctrl + Alt + .` to nudge timing, or pause and resume once to re-sync Windows playback position.
+- **No lyrics shown:** Cymatix intentionally leaves the lyric area clean instead of showing placeholder text when LRCLIB has no match for a track.
 
-## Changelog v1.2.1
-- **Pause / next / previous now work** when Spotify's API is blocked (they previously went to the failing API and silently did nothing). The Spotify API is only used when it is actually delivering tracks.
-- Lyrics for YouTube-style titles ("Coke Studio Season 8| Tajdar-e-Haram| Atif Aslam"): searches with pieces of the title and only accepts a result whose track name really matches (no wrong-song lyrics).
-- Lyric timing hotkeys, a neutral cover when Windows provides no artwork, "No lyrics found" notice, faster command response.
+---
 
-## Changelog v1.2
-- **Fixed the Windows media bridge never reporting anything.** It blocked forever on `Console.In.ReadLineAsync()` (which is synchronous in Windows PowerShell). It no longer uses stdin; play/pause/next/prev go through a small command file.
-- Bridge now prints stage markers, uses timeouts on every WinRT call, restarts itself (alternating STA/MTA) if it stays silent for 12 s, and `TEST_MEDIA_BRIDGE.bat` shows its raw output.
-- Spotify API polling backs off on 403 / offline, and the log no longer floods.
+## Changelog
 
-## Changelog v1.1.1
-- New Diagnostics panel + log file; the Spotify API and media bridge no longer fail silently.
-- Spotify 403/401/429 errors are explained on screen (including the 2026 Premium-owner rule) and polling backs off instead of hammering the API.
-- Media bridge reports startup errors, lists the Windows media sessions it sees, and auto-restarts if it crashes.
+### v1.5.0
+- Rebranded to **Cymatix** across UI, tray, window, shortcuts, and installer metadata (`Publisher: FHasan (TWIN)`).
+- Added a custom multi-resolution cymatic resonance icon (`assets/icon.ico` & `assets/icon.png`) resolved cleanly from `app.asar.unpacked`.
+- Added the **Fhasan** artistic signature overlay in the bottom right that hides automatically with controls (`H`).
+- Added a pre-install trust confirmation dialog in the Windows NSIS installer.
 
-## Changelog v1.1
-- SMTC bridge: extrapolates playback position (Spotify only refreshes it on play/pause/seek), prefers a *playing* Spotify session, UTF-8 safe, sends cover art only when it changes (was re-sending ~MBs every 0.7 s).
-- Lyrics: better title cleaning ("- Remastered 2011", "(From ...)"), results scored by duration/artist, no more permanent "no lyrics" after a network blip, previous song's lyrics cleared immediately on track change, and demo lyrics are never shown over a real song.
-- Spotify API: round-trip latency compensation, automatic refresh after a 401.
+### v1.4.0
+- Fixed **Music Objects** (Vinyl, CD Player, Cassette, Neon Sign) showing demo cover art/metadata instead of the active live track.
+- Fixed **Album Aura** living backdrop using the demo cover instead of the live cover shown in Solar Ring.
+- Added `asarUnpack` for `smtc_bridge.ps1` and `assets/**/*` so the packaged `.exe` launches the Windows media bridge reliably.
+
+### v1.3.0
+- Replaced legacy SVG tray icon with real `.ico`/`.png` icons for Windows taskbar, tray, shortcuts, and installer.
+- Added `CREATE_DESKTOP_SHORTCUT.bat` for direct Desktop and Start Menu launch.
+- Added resilient Windows cover art retries plus automatic Deezer/iTunes cover lookup fallback for YouTube tracks.
+
+### v1.2.1 – v1.1.0
+- Fixed media controls falling back cleanly to SMTC when the Spotify API is unavailable; improved YouTube title parsing and lyric matching.
+- Rebuilt `smtc_bridge.ps1` with non-blocking file commands, WinRT timeouts, UTF-8 safety, and automatic STA/MTA recovery.
+- Added in-app Diagnostics panel, lyric offset hotkeys, and Spotify API backoff handling.
+
+---
+
+## License
+
+Released under the **MIT License** by **FHasan (TWIN)**. Contributions, bug reports, and pull requests are welcome at [github.com/FarzooqueHasan/Cymatix](https://github.com/FarzooqueHasan/Cymatix).
