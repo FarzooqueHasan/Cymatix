@@ -1,4 +1,4 @@
-# Weyv Studio v2 — Live Windows Sound Visualizer Widget + Spotify Login
+# Cymatix v1.5 — Live Windows Sound Visualizer Widget + Spotify Login
 
 A live, transparent Windows 10/11 desktop widget that visualizes **all live Windows system audio** (Spotify, Chrome/YouTube, VLC, games, Discord) and connects directly to **Spotify** via Chrome OAuth login OR automatic Windows Media Sync (SMTC) to display live cover art and millisecond-synced lyrics.
 
